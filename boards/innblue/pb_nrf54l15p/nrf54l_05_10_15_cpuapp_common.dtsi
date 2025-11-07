@@ -1,0 +1,164 @@
+/*
+ * Copyright (c) 2024 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* This file is common to the secure and non-secure domain */
+
+#include "pb_nrf54l15p_common.dtsi"
+
+/ {
+	chosen {
+		zephyr,console = &uart21;
+		zephyr,shell-uart = &uart21;
+		zephyr,uart-mcumgr = &uart21;
+		zephyr,bt-mon-uart = &uart21;		
+		zephyr,bt-c2h-uart = &uart21;
+		zephyr,flash-controller = &rram_controller;
+		zephyr,flash = &cpuapp_rram;
+	};
+
+	/*aliases {
+
+		uart-comm = &micromod_1_uart;
+		uart-rs485 = &micromod_2_uart;
+
+        gpio-onewire = &micromod_gpio_1wire;
+    };*/
+
+};
+
+&cpuapp_sram {
+	status = "okay";
+};
+
+&lfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <12000>;
+};
+
+&hfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <10000>;
+};
+
+&regulators {
+	status = "okay";
+};
+
+&vregmain {
+	status = "okay";
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&grtc {
+	owned-channels = <0 1 2 3 4 5 6 7 8 9 10 11>;
+	/* Channels 7-11 reserved for Zero Latency IRQs, 3-4 for FLPR */
+	child-owned-channels = <3 4 7 8 9 10 11>;
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+micromod_gpio_1wire: &gpio1 {
+	status = "okay";
+};
+
+&gpio2 {
+	status = "okay";
+};
+
+&gpiote20 {
+	status = "okay";
+};
+
+&gpiote30 {
+	status = "okay";
+};
+
+&radio {
+	status = "okay";
+};
+
+&temp {
+	status = "okay";
+};
+
+&clock {
+	status = "okay";
+};
+
+&adc {
+	status = "okay";
+};
+
+
+/* main i2c with int  */
+micromod_1_i2c: &i2c20 {
+	status = "disabled";
+	pinctrl-0 = <&i2c20_default>;
+	pinctrl-1 = <&i2c20_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+/* secondary and optional i2c */
+micromod_2_i2c: &i2c22 {
+	status = "disabled";
+	pinctrl-0 = <&i2c22_default>;
+	pinctrl-1 = <&i2c22_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+
+/* uart for comm */
+micromod_1_uart: &uart21 {
+	status = "okay";
+	current-speed = <115200>;
+	pinctrl-0 = <&uart21_no_flow_default>;
+	pinctrl-1 = <&uart21_no_flow_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+/* uart for modbus */
+micromod_2_uart: &uart30 {
+	current-speed = <115200>;
+	pinctrl-0 = <&uart30_no_flow_default>;
+	pinctrl-1 = <&uart30_no_flow_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+
+/* flash on PB module, only one can be used: SPI00 or UART00
+micromod_1_spi: &spi00 {
+	status = "disabled";
+	cs-gpios = <&gpio2 5 GPIO_ACTIVE_LOW>;
+	pinctrl-0 = <&spi00_default>;
+	pinctrl-1 = <&spi00_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	mx25r80: mx25r8035f@0 {
+		compatible = "jedec,spi-nor";
+		status = "okay";
+		reg = <0>;
+		spi-max-frequency = <8000000>;
+		jedec-id = [c2 28 14];
+		size = <0x100000>;
+		has-dpd;
+		t-enter-dpd = <10000>;
+		t-exit-dpd = <35000>;
+	};
+}; */
+
+/* secondary SPI 
+   not available on Preview PB module, but on future ones 
+micromod_2_spi: &spi22 {
+	status = "disabled";
+	cs-gpios = <&gpio1 9 GPIO_ACTIVE_LOW>;
+	pinctrl-0 = <&spi22_default>;
+	pinctrl-1 = <&spi22_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+*/

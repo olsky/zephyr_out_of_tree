@@ -1,0 +1,60 @@
+/*
+ * Copyright (c) 2025 olsky
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * dual-micromod boards are:
+ *
+ * - CB RS485: with modbus interface on uart2
+ * - CB DALI: with dali interface on uart2
+ * - CB GW: most GPIOs are interconnected between M2
+ *
+ * On the second M2 micromod, following are routed:
+ * - I2C to JST connectr
+ * - SPI to JST connector
+ * - PWM0, A1 and A0 to JST connector
+ * 
+ * Second M2 has own LEDs and Button, but reset is common with first
+ */
+
+/ {
+	aliases {
+		led1 = &led1;
+		led2 = &led2;
+		sw0 = &button0;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led1: led_1 {
+			label = "Red LED 1";
+			gpios = <&micromod_e2pin 40 GPIO_ACTIVE_LOW>; 
+		};
+		led2: led_2 {
+			label = "Green LED 2";
+			gpios = <&micromod_e2pin 42 GPIO_ACTIVE_LOW>; /* currently collides with pin on PB nrf54L15p */
+		};
+	};
+
+	buttons {
+        compatible = "gpio-keys";
+        status = "okay";
+
+        button0: button_0 {
+            label = "Button 0";
+            gpios = <&micromod_e2pin 49 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;	/* Micromod pin.49 */
+            zephyr,code = <0>;  // Key code, e.g., 0 for generic use
+        };
+    };
+
+};
+
+&micromod_1_uart {
+	current-speed = <115200>;
+	status = "okay";
+};
+
+&micromod_2_i2c {
+	status = "okay";
+};

@@ -1,0 +1,20 @@
+/dts-v1/;
+#include <nordic/nrf9151ns_laca.dtsi>
+#include "pb_nrf9151_common.dtsi"
+
+/ {
+	model = "innblue Micromod PB nRF9151 Application MCU Non Secure";
+	compatible = "innblue,pb_nRF9151ns";
+
+	chosen {
+		zephyr,flash = &flash0;
+		zephyr,sram = &sram0_ns;
+		zephyr,code-partition = &slot0_ns_partition;
+	};
+
+};
+
+/* Disable UART1, because it is used by default in TF-M */
+&uart1 {
+	status = "disabled";
+};

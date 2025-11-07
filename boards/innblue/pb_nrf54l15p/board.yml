@@ -1,0 +1,13 @@
+board:
+  name: pb_nrf54l15p
+  full_name: PB nRF54L15 Preview
+  vendor: innblue
+  socs:
+  - name: nrf54l05
+  - name: nrf54l10
+  - name: nrf54l15
+    variants:
+    - name: xip
+      cpucluster: cpuflpr
+    - name: ns
+      cpucluster: cpuapp

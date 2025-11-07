@@ -1,0 +1,151 @@
+/*
+ * Copyright (c) 2024 Nordic Semiconductor ASA
+ * Copyright (c) 2025 olsky
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
+ * Copyright (c) 2025 olsky
+ *
+ * UARTE00 TX P2.08 RX P2.07
+ * PWM20 for LED PWM
+ * PDM21 CLK P1.04 DIN P1.02
+ * I2C22 SCL P1.03 SDA P1.05
+ * SPIM20 SCK P2.01 SDO P2.02 SDI P2.04 CS P2.05 DCX? P2.00
+ *
+ * BTN P0.00
+ * GRTC CLK P1.08
+ * PDM Power P1.06
+ * SPI Power P2.06
+ * I2C Power P0.04
+ *  - LIS2DH(18h) IRQ P0.01
+ *  - BVM080(54h) IRQ P1.11
+ *  - BME690(76h)
+ *  - SHT40(44h)
+ *
+ */
+
+
+#include "be54-pinctrl.dtsi"
+
+/ {
+	leds {
+		compatible = "gpio-leds";
+
+		led0: led_0 {
+			gpios = <&gpio1 12 GPIO_ACTIVE_LOW>;
+			label = "Red LED 0";
+		};
+		led1: led_1 {
+			gpios = <&gpio1 13 GPIO_ACTIVE_LOW>;
+			label = "Green LED 1";
+		};
+		led2: led_2 {
+			gpios = <&gpio1 14 GPIO_ACTIVE_LOW>;
+			label = "Blue LED 2";
+		};
+
+	};
+
+	pwmleds {
+		compatible = "pwm-leds";
+		/*
+		 * PWM signal can be exposed on GPIO pin only within same domain.
+		 * There is only one domain which contains both PWM and GPIO:
+		 * PWM20/21/22 and GPIO Port P1.
+		 * Only LEDs connected to P1 can work with PWM
+		 */
+		pwm_led0: pwm_led_0 {
+			pwms = <&pwm20 0 PWM_MSEC(20) PWM_POLARITY_INVERTED>;
+		};
+		pwm_led1: pwm_led_1 {
+			pwms = <&pwm20 1 PWM_MSEC(20) PWM_POLARITY_INVERTED>;
+		};
+		pwm_led2: pwm_led_2 {
+			pwms = <&pwm20 2 PWM_MSEC(20) PWM_POLARITY_INVERTED>;
+		};
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+		button0: button_0 {
+			gpios = <&gpio0 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "Push button 0";
+			zephyr,code = <INPUT_KEY_0>;
+		};
+	};
+
+	aliases {
+		led0 = &led0;
+		led1 = &led1;
+		led2 = &led2;
+
+		pwm-led0 = &pwm_led1;
+		sw0 = &button0;
+
+		watchdog0 = &wdt31;
+	};
+
+	en_pwr_i2c: enable-pwr-i2c {
+		compatible = "regulator-fixed";
+		regulator-name = "en_pwr_i2c";
+		enable-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+		startup-delay-us = <10000>;
+		regulator-boot-on;
+	};
+
+	en_pwr_spi: enable-pwr-spi {
+		compatible = "regulator-fixed";
+		regulator-name = "en_pwr_spi";
+		enable-gpios = <&gpio2 6 GPIO_ACTIVE_HIGH>;
+		startup-delay-us = <10000>;
+	};
+
+	connectors {
+		header_2x5: connector {
+		compatible = "gpio-connector";
+		#gpio-cells = <2>;
+
+		/* logical-pin → controller, pin, flags 
+			Usage: gpios = <&header_2x5 2 GPIO_ACTIVE_HIGH>;
+		*/
+		gpio-map = 
+			<0 &gpio2 1 0>,   /* Pin 1 → GPIO2.1 */
+			<1 &gpio2 2 0>,   /* Pin 2 → GPIO2.2 */
+			<2 &gpio2 3 0>,   /* Pin 3 → GPIO2.3 */
+			<3 &gpio2 4 0>,   /* Pin 4 → GPIO2.4 */
+			<4 &gpio2 5 0>,   /* Pin 5 → GPIO2.5 */
+			<5 &gpio2 6 0>,   /* Pin 6 → GPIO2.6 */
+			<6 &gpio2 7 0>,   /* Pin 7 → GPIO2.7 */
+			<7 &gpio2 8 0>,   /* Pin 8 → GPIO2.8 */
+							  /* Pin 9 → GND     */
+			<9 &gpio2 0 0>;   /* Pin10 → GPIO2.0 */
+		};
+	};
+
+};
+
+
+&uart00 {
+	status = "okay";
+	current-speed = <115200>;
+	pinctrl-0 = <&uart00_default>;
+	pinctrl-1 = <&uart00_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&uart30 {
+	current-speed = <115200>;
+	pinctrl-0 = <&uart30_default>;
+	pinctrl-1 = <&uart30_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&pwm20 {
+	status = "okay";
+	pinctrl-0 = <&pwm20_default>;
+	pinctrl-1 = <&pwm20_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+

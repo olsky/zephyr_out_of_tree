@@ -1,0 +1,10 @@
+identifier: pb_nrf9151/nrf9151
+name: ProcessorBoard nRF9151 Micromod formfactor
+vendor: innblue
+type: mcu
+arch: arm
+ram: 88
+flash: 1024
+toolchain:
+  - zephyr
+supported: []

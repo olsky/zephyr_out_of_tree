@@ -1,0 +1,91 @@
+/*
+ * Copyright (c) 2025 olsky
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+	aliases {
+		led1 = &led1;
+		led2 = &led2;
+		sw0 = &button0;
+
+		accel0 = &lis2dh12;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led1: led_1 {
+			label = "Red LED 1";
+			gpios = <&micromod_e2pin 40 GPIO_ACTIVE_LOW>; 
+		};
+		led2: led_2 {
+			label = "Green LED 2";
+			gpios = <&micromod_e2pin 42 GPIO_ACTIVE_LOW>; /* currently collides with pin on PB nrf54L15p */
+		};
+	};
+
+	buttons {
+        compatible = "gpio-keys";
+        status = "okay";
+
+        button0: button_0 {
+            label = "Button 0";
+            gpios = <&micromod_e2pin 49 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;	/* Micromod pin.49 */
+            zephyr,code = <0>;  // Key code, e.g., 0 for generic use
+        };
+    };
+
+	strong_pullup: strong_pullup {
+		compatible = "gpio-leds";
+		strong_pull: strong_pull {
+			gpios = <&micromod_e2pin 32 GPIO_ACTIVE_LOW>;
+		};
+	};
+};
+
+&micromod_1_uart {
+	current-speed = <115200>;
+	status = "okay";
+};
+
+&micromod_2_uart {
+	current-speed = <115200>;
+	status = "okay";
+};
+
+&micromod_2_i2c {
+	lis2dh12: lis2dh12@19 {
+		compatible = "st,lis2dh12", "st,lis2dh";
+		reg = <0x19>;
+		status = "okay";
+		irq-gpios = <&micromod_e2pin 16 GPIO_ACTIVE_HIGH>;	/* Micromod i2c_INT pin.16 */
+	};
+	eeprom0: eeprom@54 {
+		/* M24C08 ST, an 8Kbit eeprom */
+		compatible = "st,m24c02", "st,m24xxx", "atmel,at24";
+		reg = <0x54>;
+		size = <1024>;
+		pagesize = <16>;
+		address-width = <8>;
+		timeout = <5>;
+	};
+};
+
+&micromod_gpio_1wire {
+	status = "okay";
+	w1: w1 {
+        compatible = "zephyr,w1-gpio";
+        gpios = <&micromod_e2pin 10 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN | GPIO_PULL_UP)>;	/* Micromod D0 (1wire) pin.10 (GPIO_OPEN_DRAIN | GPIO_PULL_UP) */
+    };
+	/* hog is static, no run-time access, this is the way to disable pullup, no code access possible 
+	w1_pull_en: w1-pull-en {
+		gpio-hog;
+		gpios = <6 GPIO_ACTIVE_LOW>;
+		output-low;
+		line-name = "w1_pull_en";
+	};*/
+
+
+};

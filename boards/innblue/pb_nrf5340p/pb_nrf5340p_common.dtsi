@@ -1,0 +1,54 @@
+/*
+ * Copyright (c) 2020 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+	leds {
+		compatible = "gpio-leds";
+		led0: led_0 {
+			gpios = <&gpio0 31 GPIO_ACTIVE_HIGH>;
+			label = "LED 0";
+		};
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+	};
+
+
+
+	/* These aliases are provided for compatibility with samples */
+	aliases {
+		led0 = &led0;
+		bootloader-led0 = &led0;
+		mcuboot-led0 = &led0;
+	};
+
+	micromod_e2pin: connector {
+		compatible = "innblue,micromod-gpio";
+		#gpio-cells = <2>;
+		gpio-map-mask = <0xffffffff 0xffffffc0>;
+		gpio-map-pass-thru = <0 0x3f>;
+		gpio-map =
+				<10 0 &gpio0 7 0>,	/* D0 (1wire) */
+				<16 0 &gpio1 4 0>,	/* I2C_INT# */
+				<18 0 &gpio0 23 0>,	/* D1 (rs485 DE ctrl) */
+
+				<32 0 &gpio0 25 0>,	/* PWM0 (w1 pullup) */
+				<34 0 &gpio0 5 0>,	/* A0 (0-10 or NTC) */
+				<38 0 &gpio0 4 0>,	/* A1 (NTC) */
+				<40 0 &gpio0 30 0>,	/* G0/BUS0 LED0 */
+				<42 0 &gpio0 29 0>,	/* G1/BUS1 LED1 */
+				<47 0 &gpio1 7 0>,	/* PWM1 */
+				<49 0 &gpio1 14 0>,	/* VIN EN / button */
+				
+				<55 0 &gpio0 11 0>,	/* spi_CS */
+				<63 0 &gpio1 3 0>,	/* G10 (NFC2) */
+				<65 0 &gpio1 2 0>,	/* G9 (NFC1) */
+				<70 0 &gpio0 16 0>;	/* SPI_CS1  */
+
+	};
+
+};

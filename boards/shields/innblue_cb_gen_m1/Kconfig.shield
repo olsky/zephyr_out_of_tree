@@ -1,0 +1,7 @@
+# Copyright (c) 2025 olsky
+#
+# SPDX-License-Identifier: Apache-2.0
+
+config SHIELD_INNBLUE_CB_GEN_M1
+	bool "innblue CarrierBoard Generic for First M2 connector"
+	def_bool $(shields_list_contains,innblue_cb_gen_m1)

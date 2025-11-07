@@ -1,0 +1,42 @@
+# Copyright (c) 2025 olsky
+# Copyright (c) 2024 Jerónimo Agulló
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+    GPIO pins exposed on micromod headers, but with E2-PIN index
+
+    The micromod standard leverages the M.2 connector with 76 pins for
+    swap between a myriad of supported boards and carriers.
+
+    usage: micromod_e2pin
+
+    Not to be confused with "sparkfun,micromod-gpio.yaml" -- same connector, other index:
+    - sparkfun uses gpio index not aligned with e2 pin
+    - innblue -- index is the e2 pin
+
+    This binding provides a nexus mapping for the analog, digital and
+    general purpose gpios in the order depicted below:
+
+      - 34 -> A0                      PIN 34
+      - 38 -> A1                      PIN 38
+      - 10 -> D0                      PIN 10
+      - 18 -> D1/CAM_TRIG             PIN 18
+      - 16 -> I2C_INT#                PIN 16
+      - 40 -> G0/BUS0                 PIN 40
+      - 42 -> G1/BUS1                 PIN 42
+      - 44 -> G2/BUS2                 PIN 44
+      - 46 -> G3/BUS3                 PIN 46
+      - 48 -> G4/BUS4                 PIN 48
+      - 73 -> G5/BUS5                 PIN 73
+      - 71 -> G6/BUS6                 PIN 71
+      - 69 -> G7/BUS7                 PIN 69
+      - 67 -> G8                      PIN 67
+      - 65 -> G9/ADC_D-/CAM_HSYNC     PIN 65
+      - 63 -> G10/ADC_D+/CAM_VSYNC    PIN 63
+      - 08 -> G11/SWO                 PIN  8
+      - 55 -> SPI_CS                  PIN 55
+
+
+compatible: "innblue,micromod-gpio"
+
+include: [gpio-nexus.yaml, base.yaml]

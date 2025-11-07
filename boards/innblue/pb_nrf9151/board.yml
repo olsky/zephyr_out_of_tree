@@ -1,0 +1,8 @@
+board:
+  name: pb_nrf9151
+  vendor: innblue
+  full_name: ProcessorBoard nRF9151 Micromod formfactor
+  socs:
+  - name: nrf9151
+    variants:
+    - name: ns

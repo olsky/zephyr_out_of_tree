@@ -1,0 +1,9 @@
+board:
+  name: pb_nrf5340p
+  full_name: PB nRF5340 preview
+  vendor: innblue
+  socs:
+  - name: 'nrf5340'
+    variants:
+    - name: 'ns'
+      cpucluster: 'cpuapp'

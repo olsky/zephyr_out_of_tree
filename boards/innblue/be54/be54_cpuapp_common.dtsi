@@ -1,0 +1,156 @@
+/*
+ * Copyright (c) 2024 Nordic Semiconductor ASA
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/* This file is common to the secure and non-secure domain */
+
+#include "be54_common.dtsi"
+
+/ {
+	chosen {
+		zephyr,console = &uart00;
+		zephyr,shell-uart = &uart00;
+		zephyr,uart-mcumgr = &uart00;
+		zephyr,bt-mon-uart = &uart00;
+		zephyr,bt-c2h-uart = &uart00;
+		zephyr,flash-controller = &rram_controller;
+		zephyr,flash = &cpuapp_rram;
+		zephyr,ieee802154 = &ieee802154;
+	};
+};
+
+&cpuapp_sram {
+	status = "okay";
+};
+
+&lfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <12000>;
+};
+
+&hfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <10000>;
+};
+
+&regulators {
+	status = "okay";
+};
+
+&vregmain {
+	status = "okay";
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&grtc {
+	owned-channels = <0 1 2 3 4 5 6 7 8 9 10 11>;
+	/* Channels 7-11 reserved for Zero Latency IRQs, 3-4 for FLPR */
+	child-owned-channels = <3 4 7 8 9 10 11>;
+	status = "okay";
+};
+
+&uart00 {
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&gpio2 {
+	status = "okay";
+};
+
+&gpiote20 {
+	status = "okay";
+};
+
+&gpiote30 {
+	status = "okay";
+};
+
+&radio {
+	status = "okay";
+};
+
+&ieee802154 {
+	status = "okay";
+};
+
+&temp {
+	status = "okay";
+};
+
+&clock {
+	status = "okay";
+};
+
+&spi20 {
+	status = "okay";
+	cs-gpios = <&gpio2 5 GPIO_ACTIVE_LOW>;
+	pinctrl-0 = <&spi20_default>;
+	pinctrl-1 = <&spi20_sleep>;
+	pinctrl-names = "default", "sleep";
+	mx25r80: mx25r8035f@0 {
+		compatible = "jedec,spi-nor";
+		status = "disabled";
+		reg = <0>;
+		spi-max-frequency = <8000000>;
+		jedec-id = [c2 28 14];
+		size = <0x100000>;
+		has-dpd;
+		t-enter-dpd = <10000>;
+		t-exit-dpd = <35000>;
+	};
+};
+
+&pwm20 {
+	status = "okay";
+};
+
+&pdm21 {
+	status = "okay";
+	pinctrl-0 = <&pdm21_default>;
+	pinctrl-1 = <&pdm21_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&i2c22 {
+	status = "okay";
+	pinctrl-0 = <&i2c22_default>;
+	pinctrl-1 = <&i2c22_sleep>;
+	pinctrl-names = "default", "sleep";
+	lis2dh12: lis2dh12@18 {
+		compatible = "st,lis2dh12", "st,lis2dh";
+		reg = <0x18>;
+		status = "okay";
+		irq-gpios = <&gpio0 1 GPIO_ACTIVE_HIGH>;
+	};
+
+    bme690: bme690@76 {
+        compatible = "bosch,bme690";
+        reg = <0x76>;
+        status = "disabled";
+    };
+
+    bmv080: bmv080@54 {
+        compatible = "bosch,bmv080";
+        reg = <0x54>;
+        status = "disabled";
+        irq-gpios = <&gpio1 11 GPIO_ACTIVE_HIGH>;
+    };
+
+    sht40: sht40@44 {
+        compatible = "sensirion,sht40";
+        reg = <0x44>;
+        status = "disabled";
+    };
+    
+};
+

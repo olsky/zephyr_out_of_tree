@@ -1,0 +1,22 @@
+identifier: pb_nrf5340p/nrf5340/cpuapp
+name: PB-NRF5340-P-NRF5340-application-MCU
+type: mcu
+arch: arm
+toolchain:
+  - gnuarmemb
+  - xtools
+  - zephyr
+ram: 448
+flash: 1024
+supported:
+  - gpio
+  - i2c
+  - i2s
+  - pwm
+  - watchdog
+  - usb_device
+  - usbd
+  - netif:openthread
+  - gpio
+  - spi
+vendor: innblue
